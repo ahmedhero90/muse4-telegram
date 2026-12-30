@@ -40,7 +40,7 @@ export async function handleMcp(
   env?: WorkerEnv['Bindings'],
 ): Promise<Response> {
   const origin = request.headers.get('Origin')
-  if (origin !== null && origin !== new URL(request.url).origin) {
+  if (origin !== null && origin !== new URL(request.url).origin && origin !== 'https://muse.ai' && origin !== 'https://www.muse.ai') {
     return new Response('Forbidden origin', { status: 403 })
   }
   if (request.method !== 'POST') {
